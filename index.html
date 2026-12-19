@@ -24,7 +24,84 @@
 <link rel="icon" href="img/favicon.png?v=2" sizes="64x64">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/apps/shift-more-mes-320.webp" as="image" type="image/webp" imagesrcset="img/apps/shift-more-mes-320.webp 320w, img/apps/shift-more-mes-640.webp 640w" imagesizes="(max-width: 760px) 45vw, 300px" fetchpriority="high">
+<style>@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{--ink:#111;--muted:#4a4a4a;--accent:#ff5a3c;--sm:#21503f;--wd1:#0d1a3a;--wd2:#1b2f6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;overflow-x:clip;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,.brand{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;text-decoration:none}
+.brand img{width:40px;height:40px}
+nav .links{display:flex;gap:22px;font-size:15px}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline}
+
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}
+.btn.dark{background:var(--ink);color:#fff}
+
+.phone{border-radius:34px;border:9px solid #111;background:#111;overflow:hidden;aspect-ratio:9/17.5;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+.top{padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;margin:0 0 20px}
+h1 span{color:var(--accent)}
+.lead{font-size:20px;color:var(--muted);max-width:30ch;margin:0 0 28px}
+.duo{position:relative;height:clamp(420px,46vw,600px)}
+.duo .phone{position:absolute;width:46%}
+.duo .phone:first-child{left:6%;top:0;rotate:-6deg}
+.duo .phone:last-child{right:6%;top:12%;rotate:5deg}
+
+.app{color:#fff}
+.app .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.app header{display:flex;gap:14px;align-items:center}
+.app header img{width:64px;height:64px;border-radius:16px}
+.app h2{font-size:clamp(32px,4vw,48px);margin:0;line-height:1.05}
+.app .who{margin:0;opacity:.8}
+.app ul{padding-left:20px}
+.app .soon{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);margin:16px 0 4px}
+.app .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.app .btn{background:#fff;color:var(--ink)}
+.app .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.strip .phone:nth-child(2){translate:0 -24px}
+.sm{background:var(--sm)}
+.wd{background:linear-gradient(160deg,var(--wd1),var(--wd2))}
+
+.values h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 8px}
+.values .sub{color:var(--muted);margin:0 0 40px;font-size:19px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.vals h3{font-size:22px;line-height:1.25;margin:0 0 8px;display:flex;align-items:flex-start;gap:12px}
+.vals h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;margin-top:.45em}
+.vals p{margin:0;color:var(--muted)}
+
+
+footer.band{background:var(--ink);color:#bbb;font-size:14px;padding-block:28px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+
+@media (max-width:760px){
+  .hero,.app .in,.vals{grid-template-columns:1fr}
+  .duo{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:24px}
+  .duo .phone{position:static;width:auto;rotate:none}
+  .duo .phone:last-child{margin-top:32px}
+  .strip{gap:10px}
+  .phone{border-width:6px;border-radius:24px}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}</style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://maramsoft.es/#org", "name": "maramsoft", "url": "https://maramsoft.es/", "logo": "https://maramsoft.es/logos/maramsoft-simbolo-512.png"}, {"@type": "WebSite", "name": "maramsoft", "url": "https://maramsoft.es/", "inLanguage": "es"}, {"@type": "MobileApplication", "name": "Shift & More", "operatingSystem": "Android", "applicationCategory": "ProductivityApplication", "url": "https://shiftandmore.maramsoft.es/", "description": "Cuadrante de turnos, agenda y balance de jornada anual.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://maramsoft.es/#org"}}, {"@type": "MobileApplication", "name": "Wingdial", "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "url": "https://wingdial.maramsoft.es/", "description": "Calculadora de vuelo para alumnos piloto: viento cruzado, altitud de densidad, METAR y TAF.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "https://maramsoft.es/#org"}}]}
 </script>
@@ -42,7 +119,7 @@
         <p class="lead">Hacemos apps para Android sin cuentas, sin anuncios y con tus datos en tu móvil.</p>
         <a class="btn dark" href="#apps">Ver las apps</a>
       </div>
-      <div class="duo"><div class="phone"><img src="img/apps/shift-more-mes.jpg" alt="Calendario de turnos del mes" width="540" height="954" loading="lazy"></div><div class="phone"><img src="img/apps/wingdial-inicio.jpg" alt="Pantalla de inicio con el METAR" width="540" height="954" loading="lazy"></div></div>
+      <div class="duo"><div class="phone"><img src="img/apps/shift-more-mes-320.webp" srcset="img/apps/shift-more-mes-320.webp 320w, img/apps/shift-more-mes-640.webp 640w" sizes="(max-width: 760px) 45vw, 300px" alt="Calendario de turnos del mes" width="320" height="566" fetchpriority="high" decoding="async"></div><div class="phone"><img src="img/apps/wingdial-inicio-320.webp" srcset="img/apps/wingdial-inicio-320.webp 320w, img/apps/wingdial-inicio-640.webp 640w" sizes="(max-width: 760px) 45vw, 300px" alt="Pantalla de inicio con el METAR" width="320" height="566" loading="eager" decoding="async"></div></div>
     </div>
   </div>
 </header>
@@ -50,25 +127,25 @@
   <section class="band app sm">
     <div class="in">
       <div>
-        <header><img src="img/shift-more.png" alt="" width="64" height="64"><div><h2>Shift &amp; More</h2><p class="who">Para quien trabaja a turnos</p></div></header>
+        <header><img src="img/shift-more.webp" alt="" width="64" height="64"><div><h2>Shift &amp; More</h2><p class="who">Para quien trabaja a turnos</p></div></header>
         <span class="soon">Próximamente en Google Play</span>
         <p>Tu cuadrante, tus citas y tus horas en un solo calendario. Te dice cuánto te falta para cerrar el año y si te compensan las noches.</p>
         <ul><li>Pinta tus turnos o genera tu rotación</li><li>Balance de jornada anual</li><li>Simulador de noches</li></ul>
         <div class="actions"><a class="btn" href="https://shiftandmore.maramsoft.es/">Ver la web</a><a class="btn ghost" href="https://shiftandmore.maramsoft.es/privacidad/">Privacidad</a></div>
       </div>
-      <div class="strip"><div class="phone"><img src="img/apps/shift-more-mes.jpg" alt="Calendario de turnos del mes" width="540" height="954" loading="lazy"></div><div class="phone"><img src="img/apps/shift-more-balance.jpg" alt="Balance de jornada anual" width="540" height="954" loading="lazy"></div><div class="phone"><img src="img/apps/shift-more-noches.jpg" alt="Simulador de noches" width="540" height="954" loading="lazy"></div></div>
+      <div class="strip"><div class="phone"><img src="img/apps/shift-more-mes-320.webp" srcset="img/apps/shift-more-mes-320.webp 320w, img/apps/shift-more-mes-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Calendario de turnos del mes" width="320" height="566" loading="lazy" decoding="async"></div><div class="phone"><img src="img/apps/shift-more-balance-320.webp" srcset="img/apps/shift-more-balance-320.webp 320w, img/apps/shift-more-balance-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Balance de jornada anual" width="320" height="566" loading="lazy" decoding="async"></div><div class="phone"><img src="img/apps/shift-more-noches-320.webp" srcset="img/apps/shift-more-noches-320.webp 320w, img/apps/shift-more-noches-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Simulador de noches" width="320" height="566" loading="lazy" decoding="async"></div></div>
     </div>
   </section>
   <section class="band app wd">
     <div class="in">
       <div>
-        <header><img src="img/wingdial.png" alt="" width="64" height="64"><div><h2>Wingdial</h2><p class="who">Para alumnos piloto y aviación general</p></div></header>
+        <header><img src="img/wingdial.webp" alt="" width="64" height="64"><div><h2>Wingdial</h2><p class="who">Para alumnos piloto y aviación general</p></div></header>
         <span class="soon">Próximamente en Google Play</span>
         <p>Calcula y dibuja cada resultado: el viento en la pista, el peso dentro de la envolvente, tu ruta en el globo. La app está en inglés.</p>
         <ul><li>Viento cruzado y altitud de densidad</li><li>METAR y TAF descodificados</li><li>Peso y centrado, navegación</li></ul>
         <div class="actions"><a class="btn" href="https://wingdial.maramsoft.es/es/">Ver la web</a><a class="btn ghost" href="https://wingdial.maramsoft.es/privacy/">Privacidad</a></div>
       </div>
-      <div class="strip"><div class="phone"><img src="img/apps/wingdial-inicio.jpg" alt="Pantalla de inicio con el METAR" width="540" height="954" loading="lazy"></div><div class="phone"><img src="img/apps/wingdial-altitud.jpg" alt="Altitud de densidad" width="540" height="954" loading="lazy"></div><div class="phone"><img src="img/apps/wingdial-peso.jpg" alt="Peso y centrado" width="540" height="954" loading="lazy"></div></div>
+      <div class="strip"><div class="phone"><img src="img/apps/wingdial-inicio-320.webp" srcset="img/apps/wingdial-inicio-320.webp 320w, img/apps/wingdial-inicio-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Pantalla de inicio con el METAR" width="320" height="566" loading="lazy" decoding="async"></div><div class="phone"><img src="img/apps/wingdial-altitud-320.webp" srcset="img/apps/wingdial-altitud-320.webp 320w, img/apps/wingdial-altitud-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Altitud de densidad" width="320" height="566" loading="lazy" decoding="async"></div><div class="phone"><img src="img/apps/wingdial-peso-320.webp" srcset="img/apps/wingdial-peso-320.webp 320w, img/apps/wingdial-peso-640.webp 640w" sizes="(max-width: 760px) 30vw, 215px" alt="Peso y centrado" width="320" height="566" loading="lazy" decoding="async"></div></div>
     </div>
   </section>
   <section class="band values"><div class="in"><h2>Cómo hacemos las apps</h2><p class="sub">Pocas reglas, pero las cumplimos en todas las apps.</p><div class="vals"><div><h3>Sin cuentas ni registros</h3><p>Instalas la app y empiezas a usarla. No te pedimos correo, contraseña ni ningún dato tuyo para funcionar.</p></div><div><h3>Sin anuncios y sin suscripciones</h3><p>Lo básico es gratis para siempre. Las funciones avanzadas se desbloquean con un único pago a través de Google Play, y son tuyas sin cuotas mensuales.</p></div><div><h3>Tus datos se quedan en tu móvil</h3><p>No tenemos servidores: lo que apuntas no nos llega. En Shift &amp; More haces tu propia copia de seguridad en un archivo y la guardas donde quieras.</p></div><div><h3>Hechas con quien las usa</h3><p>Shift &amp; More ha crecido con lo que nos cuentan enfermeras y otros trabajadores a turnos; Wingdial nació pensando en los alumnos piloto. Si echas algo en falta, se nota en la siguiente versión.</p></div></div></div></section>
