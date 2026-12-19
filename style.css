@@ -8,7 +8,7 @@ body{margin:0;overflow-x:clip;font:17px/1.6 Inter,system-ui,sans-serif;color:var
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,h3,.brand,.mail{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,h3,.brand{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
 
 .band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
 .in{max-width:1180px;margin-inline:auto}
@@ -58,9 +58,6 @@ h1 span{color:var(--accent)}
 .vals h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
 .vals p{margin:0;color:var(--muted)}
 
-.contact{padding-top:0}
-.contact p{margin:0 0 8px}
-.mail{font-size:clamp(24px,4vw,44px);font-weight:700;text-decoration-color:var(--accent);text-underline-offset:8px;overflow-wrap:anywhere}
 
 footer.band{background:var(--ink);color:#bbb;font-size:14px;padding-block:28px}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
