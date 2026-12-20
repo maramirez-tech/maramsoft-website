@@ -24,8 +24,8 @@ nav .links a:hover{text-decoration:underline}
 .btn:hover{filter:brightness(1.15)}
 .btn.dark{background:var(--ink);color:#fff}
 
-.phone{border-radius:34px;border:9px solid #111;background:#111;overflow:hidden;aspect-ratio:9/16;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone{border-radius:34px;border:9px solid #111;background:#111;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.phone img{width:100%;height:auto}
 
 .top{padding-bottom:0}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px}
