@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.uve.app",
+      "sha256_cert_fingerprints": [
+        "10:8B:84:FC:89:1E:5B:71:F3:17:A1:F3:2B:35:FC:D4:89:67:17:E5:63:36:A5:26:C6:E4:E8:62:2D:72:55:22"
+      ]
+    }
+  }
+]

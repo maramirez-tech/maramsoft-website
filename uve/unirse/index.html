@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Únete a la ruta · UVE</title>
+<meta name="description" content="Te han invitado a una ruta en UVE, el intercomunicador y mapa de grupo para moteros.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UVE">
+<meta property="og:title" content="Únete a mi ruta en UVE">
+<meta property="og:description" content="Toca para abrir la app con el código de la ruta.">
+<meta property="og:image" content="https://maramsoft.es/img/uve/uve-icono.png">
+<link rel="icon" href="/img/uve/uve-icono.png" type="image/png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("/fonts/SpaceGrotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url("/fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0B1220;--card:#151E30;--muted:#A9B2C3;--orange:#FF7A2F;--pink:#FF2F6D}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#1B2640 0%,var(--ink) 60%);color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;text-align:center}
+main{width:min(420px,100%)}
+.logo{width:112px;height:112px;margin:0 auto 18px;border-radius:28px;box-shadow:0 18px 40px -12px rgba(255,122,47,.55)}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;font-size:30px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+p{margin:0 0 20px;color:var(--muted)}
+.code{margin:0 0 22px;padding:18px 12px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 20px 40px -20px rgba(0,0,0,.6)}
+.code small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--muted)}
+.code strong{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:44px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;width:100%;border:0;border-radius:999px;font:700 18px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--orange),var(--pink));box-shadow:0 14px 30px -10px rgba(255,47,109,.6)}
+.btn.ghost{margin-top:12px;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);font-weight:600;font-size:16px;min-height:48px}
+.note{margin-top:22px;font-size:14px}
+.note b{color:#fff}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/uve/uve-icono.png" alt="UVE" width="112" height="112">
+  <h1>Te esperan en la ruta</h1>
+  <p id="lead">Abre UVE y entrarás con el código de la ruta.</p>
+
+  <div class="code" id="codeBox">
+    <small>CÓDIGO DE LA RUTA</small>
+    <strong id="code">······</strong>
+  </div>
+
+  <a class="btn" id="open" href="#">Abrir en UVE</a>
+  <button class="btn ghost" id="copy" type="button">Copiar código</button>
+
+  <p class="note" id="noApp">Si no tienes UVE, <b>pronto en Google Play</b>. Cuando la instales, toca "Unirse con código" y escribe el código de arriba.</p>
+</main>
+<script>
+(function () {
+  // The same rules as the app: 6 characters, no 0/O/1/I/L.
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^ABCDEFGHJKMNPQRSTUVWXYZ2-9]/g, '');
+  var valid = code.length === 6;
+  var codeEl = document.getElementById('code');
+  var open = document.getElementById('open');
+  var copy = document.getElementById('copy');
+  if (!valid) {
+    document.getElementById('codeBox').classList.add('hidden');
+    copy.classList.add('hidden');
+    document.getElementById('lead').textContent =
+      'Este enlace no tiene un código válido. Pide a quien te lo mandó que lo comparta de nuevo desde UVE.';
+    open.href = 'intent://app#Intent;scheme=uve;package=com.uve.app;end';
+    return;
+  }
+  codeEl.textContent = code.slice(0, 3) + ' ' + code.slice(3);
+  // Opens the app on "Unirse" with the code; without it, comes back here.
+  var back = location.origin + location.pathname + '?c=' + code + '#sin-app';
+  open.href = 'intent://app/unirse?c=' + code +
+    '#Intent;scheme=uve;package=com.uve.app;S.browser_fallback_url=' +
+    encodeURIComponent(back) + ';end';
+  copy.addEventListener('click', function () {
+    navigator.clipboard.writeText(code).then(function () {
+      copy.textContent = 'Código copiado';
+    });
+  });
+  if (location.hash === '#sin-app') {
+    document.getElementById('lead').textContent = 'Parece que aún no tienes UVE en este móvil.';
+  }
+})();
+</script>
+</body>
+</html>
