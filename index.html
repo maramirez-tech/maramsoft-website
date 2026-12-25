@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://maramsoft.es/">
 <meta property="og:title" content="maramsoft · Apps pequeñas que hacen bien una cosa">
 <meta property="og:description" content="maramsoft hace apps para Android sin cuentas y sin anuncios: Shift & More (turnos, agenda y jornada anual), Wingdial (calculadora de vuelo para pilotos) y UVE (voz y mapa en grupo para moteros).">
-<meta property="og:image" content="https://maramsoft.es/img/share.jpg?v=2">
+<meta property="og:image" content="https://maramsoft.es/img/share.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/apps/shift-more-mes-320.webp?v=3" as="image" type="image/webp" imagesrcset="img/apps/shift-more-mes-320.webp?v=3 320w, img/apps/shift-more-mes-640.webp?v=3 640w" imagesizes="(max-width: 760px) 45vw, 300px" fetchpriority="high">
+<link rel="preload" href="img/apps/shift-more-mes-320.webp?v=3" as="image" type="image/webp" imagesrcset="img/apps/shift-more-mes-320.webp?v=3 320w, img/apps/shift-more-mes-640.webp?v=3 640w" imagesizes="(max-width: 760px) 36vw, 220px" fetchpriority="high">
 <style>@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Inter;src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
@@ -56,14 +56,15 @@ nav .links a:hover{text-decoration:underline}
 .phone img{width:100%;height:auto}
 
 .top{padding-bottom:0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:40px 32px}
 h1{font-size:clamp(40px,6vw,72px);line-height:1.02;margin:0 0 20px}
 h1 span{color:var(--accent)}
 .lead{font-size:20px;color:var(--muted);max-width:30ch;margin:0 0 28px}
-.duo{position:relative;height:clamp(420px,46vw,600px)}
-.duo .phone{position:absolute;width:46%}
-.duo .phone:first-child{left:6%;top:0;rotate:-6deg}
-.duo .phone:last-child{right:6%;top:12%;rotate:5deg}
+.trio{position:relative;aspect-ratio:1/.9}
+.trio .phone{position:absolute;width:38%;top:9%}
+.trio .phone:nth-child(1){left:1%;rotate:-6deg}
+.trio .phone:nth-child(2){left:31%;top:0;z-index:1}
+.trio .phone:nth-child(3){right:1%;rotate:6deg}
 
 .app{color:#fff}
 .app .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
@@ -96,9 +97,6 @@ footer a{color:#fff}
 
 @media (max-width:760px){
   .hero,.app .in,.vals{grid-template-columns:1fr}
-  .duo{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:24px}
-  .duo .phone{position:static;width:auto;rotate:none}
-  .duo .phone:last-child{margin-top:32px}
   .strip{gap:10px}
   .phone{border-width:6px;border-radius:24px}
 }
@@ -120,7 +118,7 @@ footer a{color:#fff}
         <p class="lead">Hacemos apps para Android sin cuentas, sin anuncios y sin sorpresas con tus datos.</p>
         <a class="btn dark" href="#apps">Ver las apps</a>
       </div>
-      <div class="duo"><div class="phone"><img src="img/apps/shift-more-mes-320.webp?v=3" srcset="img/apps/shift-more-mes-320.webp?v=3 320w, img/apps/shift-more-mes-640.webp?v=3 640w" sizes="(max-width: 760px) 45vw, 300px" alt="Calendario de turnos del mes" width="320" height="621" fetchpriority="high" decoding="async"></div><div class="phone"><img src="img/apps/wingdial-inicio-320.webp" srcset="img/apps/wingdial-inicio-320.webp 320w, img/apps/wingdial-inicio-640.webp 640w" sizes="(max-width: 760px) 45vw, 300px" alt="Pantalla de inicio con el METAR" width="320" height="621" loading="eager" decoding="async"></div></div>
+      <div class="trio"><div class="phone"><img src="img/apps/shift-more-mes-320.webp?v=3" srcset="img/apps/shift-more-mes-320.webp?v=3 320w, img/apps/shift-more-mes-640.webp?v=3 640w" sizes="(max-width: 760px) 36vw, 220px" alt="Calendario de turnos del mes" width="320" height="621" fetchpriority="high" decoding="async"></div><div class="phone"><img src="img/apps/wingdial-inicio-320.webp" srcset="img/apps/wingdial-inicio-320.webp 320w, img/apps/wingdial-inicio-640.webp 640w" sizes="(max-width: 760px) 36vw, 220px" alt="Pantalla de inicio con el METAR" width="320" height="621" loading="eager" decoding="async"></div><div class="phone"><img src="img/apps/uve-ruta-320.webp" srcset="img/apps/uve-ruta-320.webp 320w, img/apps/uve-ruta-640.webp 640w" sizes="(max-width: 760px) 36vw, 220px" alt="Pantalla de ruta con el grupo en el mapa" width="320" height="621" loading="eager" decoding="async"></div></div>
     </div>
   </div>
 </header>
