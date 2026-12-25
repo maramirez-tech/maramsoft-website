@@ -1,7 +1,7 @@
 @font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Inter;src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-:root{--ink:#111;--muted:#4a4a4a;--accent:#ff5a3c;--sm:#21503f;--wd1:#0d1a3a;--wd2:#1b2f6b}
+:root{--ink:#111;--muted:#4a4a4a;--accent:#ff5a3c;--sm:#21503f;--wd1:#0d1a3a;--wd2:#1b2f6b;--uve1:#6b2408;--uve2:#b0410e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;overflow-x:clip;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
@@ -52,6 +52,7 @@ h1 span{color:var(--accent)}
 .strip .phone:nth-child(2){translate:0 -24px}
 .sm{background:var(--sm)}
 .wd{background:linear-gradient(160deg,var(--wd1),var(--wd2))}
+.uve{background:linear-gradient(160deg,var(--uve1),var(--uve2))}
 
 .values h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 8px}
 .values .sub{color:var(--muted);margin:0 0 40px;font-size:19px}
