@@ -12,4 +12,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://maramsoft.es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://maramsoft.es/en/"/>
   </url>
+  <url>
+    <loc>https://maramsoft.es/privacidad/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maramsoft.es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maramsoft.es/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://maramsoft.es/en/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maramsoft.es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maramsoft.es/en/privacy/"/>
+  </url>
 </urlset>
